@@ -1,4 +1,5 @@
 <?php
+#kode setelah
 session_start();
 
 require_once("fungsi.php"); #Penggunaan require_once() memastikan berkas tersebut tersedia dan tidak dimuat berulang kali.
@@ -39,11 +40,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
 $nim = "2622500056";
-$namaMahasiswa = "Theresa Alpansi";
+$namaMahasiswa = "Theresa Alpansi"; // ganti jika nama Anda berbeda
 $programStudi = "SI";
 $tahunAkademik = "2026/2027";
-$semester = 1;
-$ipk = 4.00;
+$semester = 1; // sesuaikan dengan semester Anda
+$ipk = 3.75;
 $statusAktif = true;
 $catatanTambahan = null;
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
@@ -118,8 +119,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
     <section id="home">
       <h2>Selamat Datang</h2>
       <p>Halo, saya <?= tebal($namaMahasiswa); ?>. Saya sedang mempelajari matakuliah <strong><?= bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahunAkademik); ?>.</p>
-      <img src="img/foto-profil.jpeg"
-     alt="Foto profil Theresa Alpansi" />
+      <img src="img/foto-profil.jpg" alt="Foto profil Nama Mahasiswa" />
     </section>
 
     <section id="about">
@@ -195,6 +195,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
         Kunjungi
         <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub saya</a>.
       </p>
+
       <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
         <div class="form-group">
           <label for="nama">Nama Lengkap</label><br />
@@ -255,8 +256,8 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
         <?php
         // Larik asosiatif untuk menghubungkan nama field dengan label.
         /*
-          kunci larik tidak harus berupa angka.
-          Kunci dapat berupa teks yang memiliki makna tertentu.
+        kunci larik tidak harus berupa angka.
+        Kunci dapat berupa teks yang memiliki makna tertentu.
         */
         $labelMap = [
           "nama"        => "Nama Lengkap",
@@ -276,9 +277,9 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
           <?php
           /*
-            $key untuk mendapatkan kunci larik.
-            $label untuk mendapatkan nilai larik.
-            $key untuk mengakses data formulir pada $_SESSION["form_data"].
+          $key untuk mendapatkan kunci larik.
+          $label untuk mendapatkan nilai larik.
+          $key untuk mengakses data formulir pada $_SESSION["form_data"].
           */
           ?>
 
