@@ -458,6 +458,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Profil Mahasiswa</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="layout.css" />
 </head>
 
 <body>
@@ -488,6 +489,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
       <h2>Selamat Datang</h2>
       <p>Halo, saya <?= tebal($namaMahasiswa); ?>. Saya sedang mempelajari matakuliah <strong><?= bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahunAkademik); ?>.</p>
       <img src="img/foto-profil.jpeg" alt="Foto profil Theresa Alpansi" />
+    </section>
 
     <section id="about">
       <h2>Tentang Saya</h2>
