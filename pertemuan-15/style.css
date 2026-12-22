@@ -79,15 +79,25 @@ section {
   width: 100%;
 }
 
-/* Bagian Home */
-#home {
+/* Home, Tentang, Kontak */
+#home,
+#about {
   background-color: #ffffff;
   border: 1px solid #d0d7de;
   padding: 20px;
   margin: 0;
 }
 
-#home h2 {
+#contact {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  padding: 20px;
+  margin: 0;
+}
+
+#home h2,
+#about h2,
+#contact h2 {
   color: #003366;
   border-bottom: 2px solid #003366;
   padding-bottom: 6px;
@@ -106,22 +116,6 @@ section {
   max-width: 100%;
   height: auto;
   border: 1px solid #cbd5e1;
-}
-
-/* Bagian Tentang */
-#about {
-  background-color: #ffffff;
-  border: 1px solid #d0d7de;
-  padding: 20px;
-  margin: 0;
-}
-
-#about h2 {
-  color: #003366;
-  border-bottom: 2px solid #003366;
-  padding-bottom: 6px;
-  margin-top: 0;
-  margin-bottom: 16px;
 }
 
 #about h3 {
@@ -143,22 +137,7 @@ section {
   border: 1px solid #e6e6e6;
 }
 
-/* Bagian Kontak */
-#contact {
-  background-color: #f8fafc;
-  border: 1px solid #cbd5e1;
-  padding: 20px;
-  margin: 0;
-}
-
-#contact h2 {
-  color: #003366;
-  border-bottom: 2px solid #003366;
-  padding-bottom: 6px;
-  margin-top: 0;
-  margin-bottom: 16px;
-}
-
+/* Formulir */
 .form-group {
   margin: 12px 0;
 }
