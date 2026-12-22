@@ -117,7 +117,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["form_errors"] = ["ID data tidak valid. Penghapusan tidak dapat dilakukan."];
             unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
         } else {
-            $sqlDelete = "DELETE FROM tbl_kontak_2622500051 WHERE id = ?";
+            $sqlDelete = "DELETE FROM `$namaTabel` WHERE id = ?";
             $stmtDelete = mysqli_prepare($koneksi, $sqlDelete);
 
             if (!$stmtDelete) {
@@ -162,33 +162,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     // D.3 Mengambil data teks dari formulir.
-    $nama = is_string($_POST["nama"] ?? null)
-        ? trim($_POST["nama"])
-        : "";
-
-    $email = is_string($_POST["email"] ?? null)
-        ? trim($_POST["email"])
-        : "";
-
-    $semesterForm = is_string($_POST["semester"] ?? null)
-        ? trim($_POST["semester"])
-        : "";
-
-    $tanggal = is_string($_POST["tanggal"] ?? null)
-        ? trim($_POST["tanggal"])
-        : "";
-
-    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
-        ? trim($_POST["jenis_pesan"])
-        : "";
-
-    $prodi = is_string($_POST["prodi"] ?? null)
-        ? trim($_POST["prodi"])
-        : "";
-
-    $pesan = is_string($_POST["pesan"] ?? null)
-        ? trim($_POST["pesan"])
-        : "";
+    $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
+    $email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
+    $semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
+    $tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : "";
+    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
+    $prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
+    $pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
 
     // D.5 Mengambil data checkbox.
     $minatInput = $_POST["minat"] ?? [];
@@ -381,16 +361,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             // E.4 Menjalankan kueri INSERT.
             if (mysqli_stmt_execute($stmt)) {
-                $_SESSION["status_validasi"] =
-                    "Data berhasil disimpan ke database.";
+                $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
 
                 unset($_SESSION["form_errors"]);
                 unset($_SESSION["old_input"]);
             } else {
-                $_SESSION["form_errors"] = [
-                    "Data gagal disimpan ke database."
-                ];
-
+                $_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
                 $_SESSION["old_input"] = $oldInput;
                 unset($_SESSION["status_validasi"]);
             }
@@ -398,10 +374,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             // E.5 Menutup statement setelah hasil eksekusi diperiksa.
             mysqli_stmt_close($stmt);
         } else {
-            $_SESSION["form_errors"] = [
-                "Kueri penyimpanan data gagal disiapkan."
-            ];
-
+            $_SESSION["form_errors"] = ["Kueri penyimpanan data gagal disiapkan."];
             $_SESSION["old_input"] = $oldInput;
             unset($_SESSION["status_validasi"]);
         }
